@@ -1,0 +1,40 @@
+---
+layout: default
+title: LifeOS
+description: Goals for the year.
+permalink: /lifeos-200d4df751c9/
+sitemap: false
+noindex: true
+---
+{% assign lifeos = site.data.lifeos %}
+
+<div class="page-header">
+  <h1>LifeOS</h1>
+  <p>Goals for {{ lifeos.year }}.</p>
+</div>
+
+<ol class="goal-list">
+  {% for goal in lifeos.goals %}
+  <li class="goal-card" id="{{ goal.id }}">
+    <div class="goal-number">{{ forloop.index }}</div>
+    <div class="goal-body">
+      <h2 class="goal-title">{{ goal.title }}</h2>
+      {% if goal.summary %}<p class="goal-summary">{{ goal.summary }}</p>{% endif %}
+      {% if goal.target %}
+      <p class="goal-target"><span class="goal-label">Target</span> {{ goal.target }}</p>
+      {% endif %}
+      {% if goal.progress %}
+        {% assign p = goal.progress %}
+        {% assign pct = p.current | times: 100.0 | divided_by: p.target | round %}
+        {% if pct > 100 %}{% assign pct = 100 %}{% endif %}
+        <div class="goal-progress">
+          <div class="goal-progress-bar" role="progressbar" aria-valuenow="{{ p.current }}" aria-valuemin="0" aria-valuemax="{{ p.target }}">
+            <span style="width: {{ pct }}%"></span>
+          </div>
+          <div class="goal-progress-meta">{{ p.current }} of {{ p.target }} {{ p.unit }} &middot; {{ pct }}%</div>
+        </div>
+      {% endif %}
+    </div>
+  </li>
+  {% endfor %}
+</ol>

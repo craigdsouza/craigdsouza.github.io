@@ -1,0 +1,47 @@
+# LifeOS dashboard data. Shown on the hidden LifeOS page (see lifeos.html).
+# This repo is public, so keep only what is fine for anyone to read.
+#
+# Each goal can later get progress fields, for example:
+#   progress:
+#     current: 120
+#     target: 1000
+#     unit: free users
+# The page already draws a progress bar when `progress` is present.
+
+year: 2027
+
+goals:
+  - id: bingelearn
+    title: Grow BingeLearn
+    summary: Build the learning platform and market it.
+    target: 1,000+ people play for free, and at least 10 or 1% of users (whichever is higher) pay $100 a year.
+
+  - id: valuation
+    title: Build the valuation tool
+    summary: A learning project, built in public. No paying-user goal.
+    target: It values any new company I pick, I trust its output without checking, I can read it over a weekend and explain what the company does and its prospects, and it is fun to play with while reading.
+
+  - id: physical-products
+    title: Build physical products
+    summary: Each one harder than the last. Learning is the main goal.
+    target: At least 6 products.
+
+  - id: weekend-ai
+    title: Weekend software projects with AI
+    summary: Learning first. Variety over polish.
+    target: At least 12 projects.
+
+  - id: cs
+    title: Keep learning computer science
+    summary: More focus on foundations.
+    target: At least 50% of the sub-topics under every topic feel solid.
+
+  - id: coursera
+    title: Physics and engineering courses
+    summary: On Coursera.
+    target: Complete at least 4 courses.
+
+  - id: writing
+    title: Write about AI and tech
+    summary: Pieces on AI and technology.
+    target: At least 12 pieces.
